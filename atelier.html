@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Notte – FAER Ambienti – LUBE STORE REGALBUTO</title>
+  <meta name="description" content="Scopri le collezioni Atelier Notte: Armadi, Letti, Cabine e Gruppo Notte da Lube Store Regalbuto.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <a href="index.html"><img src="img/logo-sito-nero.png" alt="Lube Store Regalbuto"></a>
+    </div>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="cucine.html">Cucine</a>
+      <a href="living.html">Living</a>
+      <a href="tavoli-e-sedie.html">Tavoli e Sedie</a>
+      <a href="faer.html" class="active">Faer</a>
+      <a href="contatti.html">Contatti</a>
+      <a href="richiedi-appuntamento.html" class="pulsante">Richiedi Appuntamento</a>
+    </nav>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- SEZIONE ATELIER -->
+  <section class="section" style="padding:60px 5%; background:#fff;">
+    <div class="container">
+      <h2 style="color:#ca2922; text-align:center; margin-bottom:40px;">Collezioni Atelier Notte</h2>
+
+      <div class="section-gallery" style="display:flex; flex-wrap:wrap; justify-content:center; gap:40px; text-align:center;">
+
+        <!-- ARMADI / WARDROBES -->
+        <div class="card" style="max-width:400px; width:100%;">
+          <a href="faer-armadi.html" style="text-decoration:none; color:#000;">
+            <img src="img/atelier-armadi.jpg" alt="Armadi"
+                 style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); transition:transform 0.3s ease;">
+            <h3 style="margin-top:15px; font-size:18px;">Armadi</h3>
+          </a>
+        </div>
+
+        <!-- LETTI / BEDS -->
+        <div class="card" style="max-width:400px; width:100%;">
+          <a href="faer-letti.html" style="text-decoration:none; color:#000;">
+            <img src="img/atelier-letti.jpg" alt="Letti"
+                 style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); transition:transform 0.3s ease;">
+            <h3 style="margin-top:15px; font-size:18px;">Letti</h3>
+          </a>
+        </div>
+
+        <!-- CABINE ARMADIO / WALK-IN CLOSETS -->
+        <div class="card" style="max-width:400px; width:100%;">
+          <a href="faer-cabine-armadio.html" style="text-decoration:none; color:#000;">
+            <img src="img/atelier-cabine-armadio.jpg" alt="Cabine Armadio"
+                 style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); transition:transform 0.3s ease;">
+            <h3 style="margin-top:15px; font-size:18px;">Cabine Armadio</h3>
+          </a>
+        </div>
+
+        <!-- GRUPPO NOTTE / NIGHT SETS -->
+        <div class="card" style="max-width:400px; width:100%;">
+          <a href="faer-gruppo-notte.html" style="text-decoration:none; color:#000;">
+            <img src="img/atelier-gruppo-notte.jpg" alt="Gruppo Notte"
+                 style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); transition:transform 0.3s ease;">
+            <h3 style="margin-top:15px; font-size:18px;">Gruppo Notte</h3>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 LUBE STORE REGALBUTO – Rivenditore ufficiale del Gruppo LUBE.<br>
+    Tutti i diritti riservati. Le immagini e i contenuti sono di proprietà del Gruppo LUBE.</p>
+    <p>RIZZO SRL – P.IVA 01147520868<br>
+    Sede legale: Via Gian Filippo Ingrassia, 293/A – Regalbuto (EN)<br>
+    Tel. 0935 20078 – PEC: rizzo@pec.it</p>
+  </footer>
+
+  <!-- MENU MOBILE SCRIPT -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.querySelector('.menu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      menu.classList.toggle('active');
+    });
+  </script>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner" style="
+    display:none;
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#f7f7f7;
+    color:#333;
+    padding:15px;
+    border-top:2px solid #ca2922;
+    text-align:center;
+    font-size:14px;
+    box-shadow:0 -2px 5px rgba(0,0,0,0.1);
+    z-index:9999;
+  ">
+    <p style="margin-bottom:10px;">
+      Questo sito utilizza cookie tecnici per migliorare la tua esperienza.  
+      Puoi accettare o rifiutare l’uso dei cookie non necessari.
+    </p>
+    <button id="acceptCookies" style="background:#ca2922; color:#fff; border:none; padding:8px 16px; border-radius:5px; cursor:pointer;">Accetta</button>
+    <button id="rejectCookies" style="background:#ccc; color:#333; border:none; padding:8px 16px; border-radius:5px; cursor:pointer; margin-left:10px;">Rifiuta</button>
+  </div>
+
+  <script>
+    const banner = document.getElementById('cookie-banner');
+    const acceptBtn = document.getElementById('acceptCookies');
+    const rejectBtn = document.getElementById('rejectCookies');
+    const cookieConsent = localStorage.getItem('cookieConsent');
+
+    if (!cookieConsent) {
+      banner.style.display = 'block';
+    }
+
+    acceptBtn.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'accepted');
+      banner.style.display = 'none';
+    });
+
+    rejectBtn.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'rejected');
+      banner.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
+

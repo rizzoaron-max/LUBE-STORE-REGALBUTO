@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contatti – LUBE STORE REGALBUTO</title>
+  <meta name="description" content="Contatta LUBE STORE REGALBUTO per informazioni, progettazione o appuntamenti.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <a href="index.html"><img src="img/logo-sito-nero.png" alt="Lube Store Regalbuto"></a>
+    </div>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="cucine.html">Cucine</a>
+      <a href="living.html">Living</a>
+      <a href="tavoli-e-sedie.html">Tavoli e Sedie</a>
+      <a href="faer.html">Faer</a>
+      <a href="contatti.html" class="active">Contatti</a>
+      <a href="#appuntamento" class="pulsante">Richiedi Appuntamento</a>
+    </nav>
+<button class="hamburger" id="hamburger">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+  </header>
+
+  <!-- CONTENUTO -->
+  <section class="section" style="padding:60px 5%; background:#fff;">
+    <div class="container">
+      <h2 style="color:#ca2922;">Contattaci</h2>
+      <p>Vuoi informazioni o fissare un appuntamento presso <strong>LUBE STORE REGALBUTO</strong>? Scrivici o chiamaci.</p>
+
+      <div class="contatti-info">
+        <p><strong>Indirizzo:</strong> Via Gian Filippo Ingrassia, 293/A – regalbuto</p>
+        <p><strong>Telefono:</strong> <a href="tel:+39093577605">0935 77605</a></p>
+        <p><strong>Email:</strong> <a href="mailto:lubestoreregalbuto@gmail.com">lubestoreregalbuto@gmail.com</a></p>
+      </div>
+
+      <!-- SEZIONE RICHIEDI APPUNTAMENTO -->
+  <section id="appuntamento-home" class="appuntamento-section">
+    <div class="container">
+      <h2>Richiedi un Appuntamento</h2>
+      <p>Compila il modulo per essere ricontattato dal nostro staff e fissare un appuntamento nel nostro showroom.</p>
+
+      <form action="https://formspree.io/f/xdkwvnqn" method="POST" id="formHome">
+        <input type="text" name="name" placeholder="Nome e Cognome" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="tel" name="phone" placeholder="Telefono">
+        <textarea name="message" placeholder="Messaggio (opzionale)"></textarea>
+        <button type="submit">Invia Richiesta</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 LUBE STORE REGALBUTO – Rivenditore ufficiale del Gruppo LUBE.<br>
+    Tutti i diritti riservati. Le immagini e i contenuti sono di proprietà del Gruppo LUBE.</p>
+    <p>RIZZO SRL – P.IVA 01147520868<br>
+    Sede legale: Via Gian Filippo Ingrassia, 293/A – Regalbuto (EN)<br>
+    Tel. 0935 20078 – PEC: rizzo@pec.it</p>
+  </footer>
+
+    <!-- SCRIPT MENU MOBILE -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.querySelector('.menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      menu.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" style="
+  display:none;
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#f7f7f7;
+  color:#333;
+  padding:15px;
+  border-top:2px solid #ca2922;
+  text-align:center;
+  font-size:14px;
+  box-shadow:0 -2px 5px rgba(0,0,0,0.1);
+  z-index:9999;
+">
+  <p style="margin-bottom:10px;">
+    Questo sito utilizza cookie tecnici per migliorare la tua esperienza.  
+    Puoi accettare o rifiutare l’uso dei cookie non necessari.
+  </p>
+  <button id="acceptCookies" style="background:#ca2922; color:#fff; border:none; padding:8px 16px; border-radius:5px; cursor:pointer;">Accetta</button>
+  <button id="rejectCookies" style="background:#ccc; color:#333; border:none; padding:8px 16px; border-radius:5px; cursor:pointer; margin-left:10px;">Rifiuta</button>
+</div>
+
+<script>
+  const banner = document.getElementById('cookie-banner');
+  const acceptBtn = document.getElementById('acceptCookies');
+  const rejectBtn = document.getElementById('rejectCookies');
+
+  const cookieConsent = localStorage.getItem('cookieConsent');
+
+  if (!cookieConsent) {
+    banner.style.display = 'block';
+  }
+
+  acceptBtn.addEventListener('click', () => {
+    localStorage.setItem('cookieConsent', 'accepted');
+    banner.style.display = 'none';
+  });
+
+  rejectBtn.addEventListener('click', () => {
+    localStorage.setItem('cookieConsent', 'rejected');
+    banner.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cabine Armadio – Atelier Notte FAER – LUBE STORE REGALBUTO</title>
+  <meta name="description" content="Scopri le cabine armadio della collezione Atelier Notte FAER presso Lube Store Regalbuto.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <a href="index.html"><img src="img/logo-sito-nero.png" alt="Lube Store Regalbuto"></a>
+    </div>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="faer.html" class="active">Faer</a>
+      <a href="contatti.html">Contatti</a>
+      <a href="richiedi-appuntamento.html" class="pulsante">Richiedi Appuntamento</a>
+    </nav>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- CONTENUTO -->
+  <section class="section" style="padding:60px 5%; background:#fff;">
+    <div class="container">
+      <h2 style="color:#ca2922; text-align:center;">Collezione Cabine Armadio</h2>
+      <div id="faer-cabine-armadio"></div>
+    </div>
+  </section>
+
+  <script>
+    var language="it";
+    var sezione="atelier-notte";
+    var modello="cabine-armadio";
+  </script>
+  <script src="https://api.gruppolube.it/store/integration_faer.js"></script>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 LUBE STORE REGALBUTO – Rivenditore ufficiale del Gruppo LUBE.<br>
+    Tutti i diritti riservati. Le immagini e i contenuti sono di proprietà del Gruppo LUBE.</p>
+    <p>RIZZO SRL – P.IVA 01147520868<br>
+    Sede legale: Via Gian Filippo Ingrassia, 293/A – Regalbuto (EN)<br>
+    Tel. 0935 20078 – PEC: rizzo@pec.it</p>
+  </footer>
+
+  <!-- MENU MOBILE SCRIPT -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.querySelector('.menu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      menu.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

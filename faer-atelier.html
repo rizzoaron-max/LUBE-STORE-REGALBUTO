@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Notte FAER – LUBE STORE REGALBUTO</title>
+  <meta name="description" content="Atelier Notte FAER: Armadi, Letti, Cabine Armadio e Gruppo Notte. Scopri tutte le collezioni su Lube Store Regalbuto.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="header">
+  <div class="logo">
+    <a href="index.html"><img src="img/logo-sito-nero.png" alt="Lube Store Regalbuto"></a>
+  </div>
+  <nav class="menu">
+    <a href="index.html">Home</a>
+    <a href="faer.html" class="active">Faer</a>
+    <a href="contatti.html">Contatti</a>
+    <a href="richiedi-appuntamento.html" class="pulsante">Richiedi Appuntamento</a>
+  </nav>
+</header>
+
+<section class="section" style="padding:60px 5%; background:#fff;">
+  <div class="container">
+    <h2 style="color:#ca2922; text-align:center; margin-bottom:30px;">Atelier Notte FAER</h2>
+    <div id="faer-atelier"></div>
+  </div>
+</section>
+
+<!-- FAER API -->
+<script>
+  var language = "it";
+  var sezione = "atelier-notte";
+</script>
+<script src="https://api.gruppolube.it/store/integration_faer.js"></script>
+
+<!-- SCROLL AUTOMATICO ALLA CATEGORIA -->
+<script>
+  const MAP = {
+    "#armadi": /armadi/i,
+    "#letti": /letti/i,
+    "#cabine-armadio": /cabine\s*armadio/i,
+    "#gruppo-notte": /gruppo\s*notte/i
+  };
+
+  function scrollToSection() {
+    const hash = window.location.hash.toLowerCase();
+    const pattern = MAP[hash];
+    if (!pattern) return;
+    const items = document.querySelectorAll("h2, h3, p, a, span, div");
+    for (const el of items) {
+      if (pattern.test(el.textContent)) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        break;
+      }
+    }
+  }
+
+  const obs = new MutationObserver(() => {
+    if (document.querySelector("#faer-atelier img")) {
+      scrollToSection();
+      obs.disconnect();
+    }
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+
+  window.addEventListener("hashchange", scrollToSection);
+</script>
+
+<footer>
+  <p>© 2025 LUBE STORE REGALBUTO – Rivenditore ufficiale del Gruppo LUBE.<br>
+  Tutti i diritti riservati. Le immagini e i contenuti sono di proprietà del Gruppo LUBE.</p>
+  <p>RIZZO SRL – P.IVA 01147520868<br>
+  Via Gian Filippo Ingrassia, 293/A – Regalbuto (EN)<br>
+  Tel. 0935 20078 – PEC: rizzo@pec.it</p>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:0; left:0; width:100%; background:#f7f7f7; color:#333; padding:15px; border-top:2px solid #ca2922; text-align:center; font-size:14px; box-shadow:0 -2px 5px rgba(0,0,0,0.1); z-index:9999;">
+  <p style="margin-bottom:10px;">Questo sito utilizza cookie tecnici per migliorare la tua esperienza.<br>Puoi accettare o rifiutare i cookie non necessari.</p>
+  <button id="acceptCookies" style="background:#ca2922; color:#fff; border:none; padding:8px 16px; border-radius:5px; cursor:pointer;">Accetta</button>
+  <button id="rejectCookies" style="background:#ccc; color:#333; border:none; padding:8px 16px; border-radius:5px; cursor:pointer; margin-left:10px;">Rifiuta</button>
+</div>
+
+<script>
+  const banner = document.getElementById("cookie-banner");
+  const acceptBtn = document.getElementById("acceptCookies");
+  const rejectBtn = document.getElementById("rejectCookies");
+  const cookieConsent = localStorage.getItem("cookieConsent");
+  if (!cookieConsent) banner.style.display = "block";
+  acceptBtn.addEventListener("click", () => {
+    localStorage.setItem("cookieConsent", "accepted");
+    banner.style.display = "none";
+  });
+  rejectBtn.addEventListener("click", () => {
+    localStorage.setItem("cookieConsent", "rejected");
+    banner.style.display = "none";
+  });
+</script>
+
+</body>
+</html>

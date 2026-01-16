@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUBE STORE REGALBUTO | Cucine LUBE ad regalbuto</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <a href="index.html">
+        <img src="img/logo-sito-nero.png" alt="LUBE STORE REGALBUTO Logo">
+      </a>
+    </div>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="cucine.html">Cucine</a>
+      <a href="living.html">Living</a>
+      <a href="tavoli-e-sedie.html">Tavoli e Sedie</a>
+      <a href="faer.html">Faer</a>
+      <a href="contatti.html">Contatti</a>
+      <a href="contatti.html#appuntamento" class="pulsante">Richiedi Appuntamento</a>
+    </nav>
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- HERO VIDEO -->
+  <section class="hero-video">
+    <video autoplay muted loop playsinline>
+      <source src="video/hero.mp4" type="video/mp4">
+      Il tuo browser non supporta i video HTML5.
+    </video>
+
+    <div class="hero-content">
+      <h1>LUBE STORE REGALBUTO</h1>
+      <p>Design e qualità Made in Italy</p>
+      <a href="richiedi-appuntamento.html" class="hero-btn">Richiedi un Appuntamento</a>
+    </div>
+  </section>
+
+  <!-- SEZIONE SCELTA RAPIDA -->
+  <section class="sezioni">
+    <div class="blocco" onclick="window.location='cucine.html'">
+      <img src="img/cucina.jpg" alt="Cucine LUBE">
+      <h2>Cucine</h2>
+    </div>
+    <div class="blocco" onclick="window.location='living.html'">
+      <img src="img/living.jpg" alt="Living LUBE">
+      <h2>Living</h2>
+    </div>
+    <div class="blocco" onclick="window.location='tavoli-e-sedie.html'">
+      <img src="img/tavoli-sedie.jpg" alt="Tavoli e Sedie LUBE">
+      <h2>Tavoli e Sedie</h2>
+    </div>
+  </section>
+
+  <!-- SEZIONE FAER -->
+  <section class="collezioni-faer">
+    <h2>Collezioni FAER Ambienti</h2>
+    <div class="faer-grid">
+      <div class="faer-card" onclick="window.location='atelier.html'">
+        <img src="img/atelier-faer.jpg" alt="Atelier Notte FAER">
+        <h3>Atelier Notte</h3>
+      </div>
+      <div class="faer-card" onclick="window.location='my-space.html'">
+        <img src="img/myspace-faer.jpg" alt="My Space FAER">
+        <h3>My Space</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE RICHIEDI APPUNTAMENTO -->
+  <section id="appuntamento-home" class="appuntamento-section">
+    <div class="container">
+      <h2>Richiedi un Appuntamento</h2>
+      <p>Compila il modulo per essere ricontattato dal nostro staff e fissare un appuntamento nel nostro showroom.</p>
+
+      <form action="https://formspree.io/f/xdkwvnqn" method="POST" id="formHome">
+        <input type="text" name="name" placeholder="Nome e Cognome" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="tel" name="phone" placeholder="Telefono">
+        <textarea name="message" placeholder="Messaggio (opzionale)"></textarea>
+        <button type="submit">Invia Richiesta</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // Carica l'integrazione FAER dopo che la pagina è pronta
+    window.addEventListener("load", function() {
+      var scriptVars = document.createElement("script");
+      scriptVars.innerHTML = 'var language="it"; var sezione="atelier-notte";';
+      document.body.appendChild(scriptVars);
+
+      var faerScript = document.createElement("script");
+      faerScript.src = "https://api.gruppolube.it/store/integration_faer.js";
+      document.body.appendChild(faerScript);
+    });
+  </script>
+
+  <!-- SEZIONE CONTATTI -->
+  <section class="contatti" id="contatti">
+    <h2>Contattaci</h2>
+    <p>📍 Via Gian Filippo Ingrassia, 293/A – Regalbuto</p>
+    <p>📞 0935 20078</p>
+    <div style="width: 100%; height: 400px;">
+  <iframe
+    src="https://www.google.com/maps?q=LUBE%20Store%20Regalbuto%20Regalbuto%20EN&output=embed"
+    width="100%"
+    height="100%"
+    style="border:0;"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 LUBE STORE REGALBUTO – Rivenditore ufficiale del Gruppo LUBE.<br>
+    Tutti i diritti riservati. Le immagini e i contenuti sono di proprietà del Gruppo LUBE.</p>
+    <p>RIZZO SRL – P.IVA 01147520868<br>
+    Sede legale: Via Gian Filippo Ingrassia, 293/A – Regalbuto (EN)<br>
+    Tel. 0935 20078 – PEC: rizzo@pec.it</p>
+  </footer>
+
+  <script src="script/controllo-api.js"></script>
+
+  <!-- MESSAGGIO PULITO DI CONFERMA CENTRATO -->
+  <div id="msg-success" style="
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    background:#ca2922;
+    color:#fff;
+    padding:20px 30px;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:500;
+    box-shadow:0 3px 12px rgba(0,0,0,0.3);
+    z-index:9999;
+    opacity:0;
+    transition:opacity 0.5s ease;
+  ">
+    ✅ Richiesta inviata con successo!<br>Ti ricontatteremo al più presto.
+  </div>
+
+  <script>
+    const form = document.querySelector('#formAppuntamento, #formHome');
+    const msg = document.getElementById('msg-success');
+
+    if (form) {
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const data = new FormData(form);
+        try {
+          const response = await fetch(form.action, {
+            method: form.method,
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          });
+          if (response.ok) {
+            msg.style.display = 'block';
+            setTimeout(() => { msg.style.opacity = '1'; }, 10);
+            form.reset();
+            setTimeout(() => {
+              msg.style.opacity = '0';
+              setTimeout(() => msg.style.display = 'none', 500);
+            }, 3000);
+          } else {
+            alert("❌ Errore durante l'invio. Riprova più tardi.");
+          }
+        } catch (error) {
+          alert("❌ Errore di connessione. Controlla la rete e riprova.");
+        }
+      });
+    }
+  </script>
+
+  <!-- SCRIPT MENU MOBILE -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.querySelector('.menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      menu.classList.toggle('active');
+    });
+  </script>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner" style="
+    display:none;
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#f7f7f7;
+    color:#333;
+    padding:15px;
+    border-top:2px solid #ca2922;
+    text-align:center;
+    font-size:14px;
+    box-shadow:0 -2px 5px rgba(0,0,0,0.1);
+    z-index:9999;
+  ">
+    <p style="margin-bottom:10px;">
+      Questo sito utilizza cookie tecnici per migliorare la tua esperienza.  
+      Puoi accettare o rifiutare l’uso dei cookie non necessari.
+    </p>
+    <button id="acceptCookies" style="background:#ca2922; color:#fff; border:none; padding:8px 16px; border-radius:5px; cursor:pointer;">Accetta</button>
+    <button id="rejectCookies" style="background:#ccc; color:#333; border:none; padding:8px 16px; border-radius:5px; cursor:pointer; margin-left:10px;">Rifiuta</button>
+  </div>
+
+  <script>
+    const banner = document.getElementById('cookie-banner');
+    const acceptBtn = document.getElementById('acceptCookies');
+    const rejectBtn = document.getElementById('rejectCookies');
+    const cookieConsent = localStorage.getItem('cookieConsent');
+
+    if (!cookieConsent) {
+      banner.style.display = 'block';
+    }
+
+    acceptBtn.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'accepted');
+      banner.style.display = 'none';
+    });
+
+    rejectBtn.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'rejected');
+      banner.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
+
+

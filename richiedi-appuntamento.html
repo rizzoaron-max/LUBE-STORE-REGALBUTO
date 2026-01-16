@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Richiedi Appuntamento – LUBE STORE REGALBUTO</title>
+  <meta name="description" content="Richiedi un appuntamento presso LUBE STORE REGALBUTO. Ti risponderemo al più presto.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <a href="index.html"><img src="img/logo-sito-nero.png" alt="Lube Store regalbuto"></a>
+    </div>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="cucine.html">Cucine</a>
+      <a href="living.html">Living</a>
+      <a href="tavoli-e-sedie.html">Tavoli e Sedie</a>
+      <a href="faer.html">Faer</a>
+      <a href="contatti.html">Contatti</a>
+      <a href="richiedi-appuntamento.html" class="active pulsante">Richiedi Appuntamento</a>
+    </nav>
+<button class="hamburger" id="hamburger">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+  </header>
+
+  <!-- CONTENUTO -->
+  <section class="section" style="padding:60px 5%; background:#fff;">
+    <div class="container" style="max-width:600px; margin:auto;">
+
+      <h2 style="color:#ca2922; text-align:center; margin-bottom:20px;">Richiedi un Appuntamento</h2>
+      <p style="text-align:center; margin-bottom:30px;">Compila il modulo per essere ricontattato dal nostro staff.</p>
+
+      <!-- FORM FORMSPREE -->
+      <form action="https://formspree.io/f/xdkwvnqn" method="POST" id="formAppuntamento">
+        <label>Nome e Cognome</label>
+        <input type="text" name="name" placeholder="Inserisci il tuo nome" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Inserisci la tua email" required>
+
+        <label>Telefono</label>
+        <input type="tel" name="phone" placeholder="Inserisci il tuo numero di telefono">
+
+        <label>Messaggio (opzionale)</label>
+        <textarea name="message" placeholder="Scrivi qui il tuo messaggio"></textarea>
+
+        <button type="submit" style="background:#ca2922; color:#fff; border:none; padding:10px 20px; cursor:pointer; border-radius:5px;">
+          Invia Richiesta
+        </button>
+      </form>
+
+<!-- MAPPA GOOGLE -->
+<div style="margin-top:50px; text-align:center;">
+  <h3 style="color:#ca2922; margin-bottom:15px;">Dove Siamo</h3>
+  <p>Vieni a trovarci nel nostro showroom LUBE STORE REGALBUTO<br>in <strong>Via Gian Filippo Ingrassia, 293/A – Regalbuto</strong></p>
+
+  <div style="margin-top:20px;">
+    <iframe 
+      src="https://www.google.com/maps?q=LUBE%20Store%20Regalbuto%20Regalbuto%20EN&output=embed" 
+      width="100%" 
+      height="400" 
+      style="border:0; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1);" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 LUBE STORE REGALBUTO – Rivenditore ufficiale del Gruppo LUBE.<br>
+    Tutti i diritti riservati. Le immagini e i contenuti sono di proprietà del Gruppo LUBE.</p>
+    <p>RIZZO SRL – P.IVA 01147520868<br>
+    Sede legale: Via Gian Filippo Ingrassia, 293/A – Regalbuto (EN)<br>
+    Tel. 0935 20078 – PEC: rizzo@pec.it</p>
+  </footer>
+
+  <!-- MESSAGGIO PULITO DI CONFERMA CENTRATO -->
+<div id="msg-success" style="
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  background:#ca2922;
+  color:#fff;
+  padding:20px 30px;
+  border-radius:8px;
+  font-size:18px;
+  font-weight:500;
+  box-shadow:0 3px 12px rgba(0,0,0,0.3);
+  z-index:9999;
+  opacity:0;
+  transition:opacity 0.5s ease;
+">
+  ✅ Richiesta inviata con successo!<br>Ti ricontatteremo al più presto.
+</div>
+
+<script>
+  const form = document.querySelector('#formAppuntamento, #formHome');
+  const msg = document.getElementById('msg-success');
+
+  if (form) {
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const data = new FormData(form);
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          // Mostra il messaggio centrato
+          msg.style.display = 'block';
+          setTimeout(() => { msg.style.opacity = '1'; }, 10);
+
+          form.reset();
+
+          // Nasconde automaticamente dopo 3 secondi
+          setTimeout(() => {
+            msg.style.opacity = '0';
+            setTimeout(() => msg.style.display = 'none', 500);
+          }, 3000);
+        } else {
+          alert("❌ Errore durante l'invio. Riprova più tardi.");
+        }
+      } catch (error) {
+        alert("❌ Errore di connessione. Controlla la rete e riprova.");
+      }
+    });
+  }
+</script>
+
+  <!-- Altri script, se presenti -->
+  <script>
+    // esempio: script per il form
+  </script>
+
+  <!-- SCRIPT MENU MOBILE -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.querySelector('.menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      menu.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" style="
+  display:none;
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#f7f7f7;
+  color:#333;
+  padding:15px;
+  border-top:2px solid #ca2922;
+  text-align:center;
+  font-size:14px;
+  box-shadow:0 -2px 5px rgba(0,0,0,0.1);
+  z-index:9999;
+">
+  <p style="margin-bottom:10px;">
+    Questo sito utilizza cookie tecnici per migliorare la tua esperienza.  
+    Puoi accettare o rifiutare l’uso dei cookie non necessari.
+  </p>
+  <button id="acceptCookies" style="background:#ca2922; color:#fff; border:none; padding:8px 16px; border-radius:5px; cursor:pointer;">Accetta</button>
+  <button id="rejectCookies" style="background:#ccc; color:#333; border:none; padding:8px 16px; border-radius:5px; cursor:pointer; margin-left:10px;">Rifiuta</button>
+</div>
+
+<script>
+  const banner = document.getElementById('cookie-banner');
+  const acceptBtn = document.getElementById('acceptCookies');
+  const rejectBtn = document.getElementById('rejectCookies');
+
+  const cookieConsent = localStorage.getItem('cookieConsent');
+
+  if (!cookieConsent) {
+    banner.style.display = 'block';
+  }
+
+  acceptBtn.addEventListener('click', () => {
+    localStorage.setItem('cookieConsent', 'accepted');
+    banner.style.display = 'none';
+  });
+
+  rejectBtn.addEventListener('click', () => {
+    localStorage.setItem('cookieConsent', 'rejected');
+    banner.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
